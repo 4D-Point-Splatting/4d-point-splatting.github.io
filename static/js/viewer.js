@@ -96,6 +96,7 @@ function start() {
     controls.target.copy(c);
     camera.position.set(c.x + 2.2, c.y + 1.6, c.z + 3.6);
     controls.update();
+    demoBase = null;                                   // the sway restarts around each scene's starting view
     colourScene(); setFrame(0);
     loading.style.display = 'none';
   }
@@ -144,6 +145,24 @@ function start() {
   playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? 'pause' : 'play'; });
   load(seqChips[0].dataset.seq);
 
+  // Until the reader's first gesture (viewer_hint.js clears window.fdpsViewerDemo), the camera sways around its
+  // starting view: orbit +-20 deg, zoom +-8 %, a small pan, 7 s period (as on the Shape from Radar page). The view
+  // stays where the sway left it. Skipped for readers who ask for reduced motion.
+  let demoBase = null, demoT0 = 0;
+  const demoOn = () => window.fdpsViewerDemo !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function demo() {
+    if (!data || !demoOn()) { demoBase = null; return; }
+    if (!demoBase) { demoBase = { pos: camera.position.clone(), tgt: controls.target.clone() }; demoT0 = performance.now(); }
+    const t = (performance.now() - demoT0) / 1000, w = 2 * Math.PI / 7;
+    const ang = 0.35 * Math.sin(w * t), zoom = 1 + 0.08 * Math.sin(w * t * 0.5 + Math.PI / 2) - 0.08, pan = 0.03 * Math.sin(w * t * 0.75);
+    const off = demoBase.pos.clone().sub(demoBase.tgt), d = off.length();
+    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).multiplyScalar(zoom);
+    const side = new THREE.Vector3().crossVectors(off, new THREE.Vector3(0, 1, 0)).normalize().multiplyScalar(pan * d);
+    const tgt = demoBase.tgt.clone().add(side);
+    controls.target.copy(tgt); camera.position.copy(tgt.clone().add(off)); camera.lookAt(tgt);
+  }
+  window.fdpsViewerCamera = () => camera.position.toArray().map((v) => +v.toFixed(5));   // read by tools/shoot.py
+
   function tick(now) {
     requestAnimationFrame(tick);
     const dt = (now - last) / 1000; last = now;
@@ -153,6 +172,7 @@ function start() {
       if (acc >= step) { acc %= step; frame = (frame + 1) % data.meta.frames; setFrame(frame); }
     }
     controls.update();
+    demo();
     renderer.render(scene, camera);
   }
   requestAnimationFrame(tick);

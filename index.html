@@ -3,24 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering.">
+        content="4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis.">
   <meta name="keywords" content="4DPS, point splatting, differentiable rendering, FMCW radar, mmWave, micro-Doppler, inverse rendering, sim2real, human pose">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering</title>
+  <title>4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis</title>
 
-  <meta property="og:title" content="4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering">
+  <meta property="og:title" content="4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis">
   <meta property="og:description" content="Under review. Cornell Tech.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering">
+  <meta name="twitter:title" content="4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis">
   <meta name="twitter:description" content="Under review. Cornell Tech.">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <!-- emoji favicon, identical to https://adnan-armouti.github.io -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
@@ -98,7 +96,7 @@
     .section { padding-top: 1.7rem; padding-bottom: 1.7rem; }
     .hero-body { padding-bottom: 1.5rem; }
     .section-title { text-align: center; margin-bottom: 1.4rem; }
-    .section-desc { max-width: 760px; margin: 0 auto 1.5rem; text-align: justify; color: var(--fg); font-size: 1rem; line-height: 1.6; }
+    .section-desc { max-width: none; margin: 0 auto 1.5rem; text-align: justify; color: var(--fg); font-size: 1rem; line-height: 1.6; }
     .section-desc.wide { max-width: none; }
     /* bulma sets strong{color:#363636}, which vanishes on the dark theme */
     .section-desc strong, .caption strong, td strong { color: var(--fg); }
@@ -150,7 +148,16 @@
     /* 3D viewer (A10) */
     #viewer-wrap { position: relative; width: 100%; aspect-ratio: 12 / 5; border-radius: 10px; overflow: hidden; background: var(--tile-bg); }
     #viewer-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
-    #viewer-hint { position: absolute; left: 0.75rem; bottom: 0.6rem; font-size: 0.78rem; color: var(--muted); pointer-events: none; }
+    /* viewer hint card (static/js/viewer_hint.js, as on the Shape from Radar page) */
+    .pane-hint { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--tile-bg) 45%, transparent); pointer-events: none; transition: opacity 350ms ease; }
+    .pane-hint.is-waiting, .pane-hint.is-gone { opacity: 0; }
+    .pane-hint-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: #fff;
+      background: rgba(20, 21, 25, 0.72); box-shadow: 0 4px 16px rgba(0, 0, 0, .25); font-size: 0.85rem; line-height: 1.45; }
+    .pane-hint-card svg { width: 30px; height: 30px; flex: none; animation: hint-spin 2.4s ease-in-out infinite; }
+    .pane-hint-card b { font-weight: 600; }
+    @keyframes hint-spin { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-35deg); } }
+    @media (prefers-reduced-motion: reduce) { .pane-hint-card svg { animation: none; } }
     #viewer-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
 
     #theme-toggle {
@@ -161,6 +168,49 @@
       display: flex; align-items: center; justify-content: center;
     }
     #theme-toggle:hover { filter: brightness(1.08); }
+
+    /* tables: a gap between tbody groups (reference rows, budget pairs) */
+    .num-table tbody + tbody tr:first-child td { border-top: 2px solid var(--toggle-border); }
+
+    /* BibTeX and Related Work, as on the Shape from Radar page (static/css/page.css there) */
+    /* BibTeX */
+    .bib-wrap { position: relative; }
+    .bib-wrap pre { background: var(--card-bg); color: var(--fg); border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.82rem; overflow-x: auto; white-space: pre-wrap; padding-right: 5rem; }
+    .bib-wrap code { background: transparent; color: inherit; padding: 0; }
+    #bib-copy { position: absolute; right: 0.6rem; top: 0.6rem; }
+    /* Related Work: the tiles of the author's personal page (layout, type and links as there), on this page's palette */
+    :root, :root[data-theme="light"] { --mark: #b31b1b; --rel-shadow: 0 1px 2px rgba(23, 22, 26, .04); --rel-shadow-2: 0 4px 14px rgba(23, 22, 26, .07); }
+    :root[data-theme="dark"] { --mark: #e05252; --rel-shadow: 0 1px 3px rgba(0, 0, 0, .34); --rel-shadow-2: 0 6px 20px rgba(0, 0, 0, .5); }
+    .rel-list { display: flex; flex-direction: column; gap: 14px; }
+    .rel-entry { position: relative; display: grid; grid-template-columns: 188px minmax(0, 1fr); column-gap: 16px; padding: 12px;
+      background: var(--card-bg); border-radius: 10px; box-shadow: var(--rel-shadow); overflow: hidden; transition: box-shadow 180ms ease, transform 180ms ease; }
+    @media (hover: hover) { .rel-entry:hover { box-shadow: var(--rel-shadow-2); transform: translateY(-1px); } }
+    .rel-venue { position: absolute; top: 0; left: 0; z-index: 3; padding: 4px 9px; border-radius: 0 0 5px 0; background: var(--card-bg);
+      font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--mark); pointer-events: none; }
+    .rel-fig { position: relative; align-self: stretch; min-height: 120px; border-radius: 10px; overflow: hidden; background: var(--card-bg); }
+    .rel-fig video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; z-index: 1; transition: opacity 220ms ease; }
+    .rel-fig video.is-active { opacity: 1; z-index: 2; }
+    .rel-fig video.is-leaving { opacity: 1; transition: none; }
+    .rel-title { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; line-height: 1.42; color: var(--fg); text-decoration: none; }
+    .rel-title:hover { color: var(--mark); }
+    .rel-authors { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .rel-authors strong { font-weight: 600; color: var(--fg); }
+    .rel-authors a { color: inherit; text-decoration: none; }
+    .rel-authors a:hover { color: var(--mark); }
+    .rel-note { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    .rel-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+    .rel-links a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--chip-bg); border-radius: 5px; color: var(--muted); text-decoration: none; }
+    .rel-links a svg { width: 12px; height: 12px; flex: none; opacity: .75; transform: translateY(1px); }
+    @media (hover: hover) { .rel-links a:hover { background: var(--mark); color: #fff; } .rel-links a:hover svg { opacity: 1; } }
+    @media (max-width: 720px) {
+      .rel-entry { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+      .rel-fig { aspect-ratio: 16 / 9; min-height: 0; }
+    }
+    /* rounded corners that do not depend on the video element: Safari drops border-radius on large hardware-composited
+       videos, so each figure video sits in a clipping box of exactly its own size (no margin, padding or gap) */
+    .vclip { border-radius: 10px; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black);
+      transform: translateZ(0); }
+    .vclip > video { display: block; }
   </style>
 </head>
 <body>
@@ -176,17 +226,17 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering</h1>
+          <h1 class="title is-1 publication-title">4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis</h1>
           <div class="is-size-4 publication-authors" style="margin-bottom: 0.75rem;">
             <span class="venue-badge">Under Review</span>
           </div>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>,</span>
+              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener"><i class="fab fa-orcid"></i></a>,</span>
             <span class="author-block">
-              <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">Guanyue Qian</a><sup>2</sup><a class="orcid-link" href="https://orcid.org/0009-0005-2494-7412" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a>,</span>
+              <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">Guanyue Qian</a><sup>2</sup><a class="orcid-link" href="https://orcid.org/0009-0005-2494-7412" target="_blank" rel="noopener"><i class="fab fa-orcid"></i></a>,</span>
             <span class="author-block">
-              <a href="https://infosci.cornell.edu/~rajalakshmi/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener"><i class="ai ai-orcid"></i></a></span>
+              <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><sup>1</sup><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener"><i class="fab fa-orcid"></i></a></span>
           </div>
           <div class="is-size-5 publication-authors">
             <span class="author-block"><sup>1</sup>Cornell Tech, New York, NY, USA</span>
@@ -224,11 +274,11 @@
 
 <!-- A1 teaser -->
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <div class="figure">
-      <video class="themed" data-light="./static/videos/teaser_light.mp4?v=1"
-             data-dark="./static/videos/teaser_dark.mp4?v=1"
-             autoplay muted loop playsinline></video>
+      <div class="vclip"><video width="2304" height="546" style="aspect-ratio:2304 / 546" preload="metadata" class="themed" data-light="./static/videos/teaser_light.mp4?v=4"
+             data-dark="./static/videos/teaser_dark.mp4?v=4"
+             autoplay muted loop playsinline></video></div>
     </div>
     <p class="caption has-text-centered">
       4DPS fits an explicit moving scene to a real radar capture. The capture's camera initializes the room and the
@@ -241,36 +291,32 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <div class="abstract-box">
     <h2 class="title is-3 section-title">Abstract</h2>
     <p class="section-desc">
-      Millimeter-wave radar resolves the micrometer displacements of a moving body as micro-Doppler, enabling
-      gait, gesture, activity, pose and vital-sign sensing. Each task relies on a downstream model trained on
-      real data, yet radar datasets lag orders of magnitude behind vision and language. Brute-force collection
-      will not close that gap, and existing synthesis methods (forward-only simulators, learned generators and
-      static-scene inverse renderers) cannot fit a real capture of a moving body, leaving a substantial sim2real
-      gap. We present 4D Point Splatting (4DPS), a physics-based differentiable renderer that fits an explicit
-      moving scene to a real capture. Using the capture's synchronized camera to initialize the room and the
-      moving body, we represent the scene as oriented points carrying material, normal and velocity, and splat
-      each point into range and Doppler bins. Our output is the raw complex return a real radar records, so we
-      can apply the same digital signal processing (DSP) on the rendered data, and obtain any DSP representation
-      to run on and train any SOTA downstream model. We fit <span data-m="rNseqHuPR">235</span> sequences on HuPR
-      and <span data-m="rNseqRT">100</span> on RT-Pose, two datasets with different radars. Our reconstructions set
-      the state of the art, with median correlations of <strong><span data-m="rCorrRA">0.940</span></strong> and
-      <strong><span data-m="rCorrRART">0.830</span></strong> on range&ndash;azimuth,
-      <strong><span data-m="rCorrRDocc">0.829</span></strong> and <strong><span data-m="rCorrRDoccRT">0.695</span></strong>
-      on range&ndash;Doppler, and <strong><span data-m="rCorrMD">0.988</span></strong> and
-      <strong><span data-m="rCorrMDRT">0.966</span></strong> on micro-Doppler. Our renders also set the state of the
-      art in downstream sim2real gap. On RT-Pose, a pose model trained on them alone reaches
-      <strong><span data-m="rMPJPETSTRMean">21.9</span>&nbsp;cm</strong> MPJPE on real data, against
-      <span data-m="rMPJPERealMean">16.7</span>&nbsp;cm for real training and
-      <span data-m="rRfgMPJPETSTRMean">127.6</span>&nbsp;cm for the RF-Genesis baseline, and we show that both the
-      rendered- and real-trained models learn nearly the same features. Finally, our custom CUDA kernels fit a
-      sequence in <span data-m="rMinHuPR">5.7</span> minutes on HuPR and <span data-m="rMinRT">12.9</span> on RT-Pose
-      on one H100, making dataset-scale inverse rendering of mmWave radar possible for the first time. Together,
-      this work can enable synthetic data generation for any human-centered downstream task and model, and scene
-      editing for data augmentation.
+      Millimeter-wave radar resolves the micrometer displacements of a moving body as micro-Doppler, enabling gait, gesture,
+      activity, pose and vital-sign sensing. Each task needs a downstream model trained on real data, yet radar datasets lag
+      orders of magnitude behind vision and language. Existing synthesis methods cannot fit a real capture of a moving body,
+      leaving a substantial sim2real gap. We present 4D Point Splatting (4DPS), a physics-based differentiable renderer that
+      fits an explicit moving scene to a real capture. Initialized from the capture's camera, the scene is a set of oriented
+      points carrying material, normal and velocity, each splatted into range and Doppler bins. 4DPS renders the raw complex
+      return a real radar records, so the same digital signal processing yields any representation for any downstream model.
+      We fit <span data-m="rNseqHuPR">235</span> sequences on HuPR and <span data-m="rNseqRT">100</span> on RT-Pose, and set
+      the state of the art with median correlations of <span data-m="rCorrRA">0.940</span> and <span
+      data-m="rCorrRART">0.830</span> on range&ndash;azimuth, <span data-m="rCorrRDocc">0.829</span> and <span
+      data-m="rCorrRDoccRT">0.695</span> on range&ndash;Doppler, and <span data-m="rCorrMD">0.988</span> and <span
+      data-m="rCorrMDRT">0.966</span> on micro-Doppler. Trained on our renders alone, an RT-Pose model reaches <span
+      data-m="rMPJPETSTRMean">21.9</span>&nbsp;cm MPJPE on real data, against <span
+      data-m="rMPJPERealMean">16.7</span>&nbsp;cm for real training and <span
+      data-m="rRfgMPJPETSTRMean">127.6</span>&nbsp;cm for the RF-Genesis baseline. Our CUDA kernels fit a sequence in <span
+      data-m="rMinHuPR">5.7</span> minutes on HuPR and <span data-m="rMinRT">12.9</span> on RT-Pose on one H100, making
+      dataset-scale inverse rendering of mmWave radar possible for the first time. 4DPS also renders novel motions: it edits
+      the person in a fitted recording to carry the motion of another recording of the same person and scene, a session.
+      Pose models trained on only one real recording per session plus these renders outperform models trained on the real
+      recordings alone (<span data-m="rKsRTSone">20.9</span> against <span data-m="rKsRTRone">30.3</span>&nbsp;cm MPJPE on
+      RT-Pose, and <span data-m="rKsHuSone">43.7</span> against <span data-m="rKsHuRone">36.3</span> AP on HuPR), so far
+      fewer motions need to be recorded with the radar, making training data cheaper and faster to collect.
     </p>
     </div>
   </div>
@@ -279,7 +325,7 @@
 
 <!-- Method: representation (Fig 2 + A2) -->
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">Method Overview</h2>
     <p class="section-desc wide">4DPS starts from two camera-initialized point sets, a static scene and a moving person.
       Each scene point carries its own ITU-R&nbsp;P.2040 material and normal. Each person point carries its own
@@ -288,7 +334,7 @@
       MIMO FMCW radar by splatting both point sets in custom CUDA kernels, and the loss compares the rendered
       range&ndash;azimuth&ndash;elevation&ndash;Doppler tensor with the recording.</p>
     <div class="figure">
-      <img class="themed" data-light="./static/images/overview_light.png?v=1"
+      <img width="2200" height="788" loading="lazy" class="themed" data-light="./static/images/overview_light.png?v=1"
            data-dark="./static/images/overview_dark.png?v=1" src="./static/images/overview_light.png?v=1"
            alt="4DPS overview: camera-initialized static and moving point sets with velocity, geometry, normals and materials are splatted into Doppler and range bins with an amplitude and a phase, forming the RAED tensor compared with the recording.">
     </div>
@@ -303,16 +349,16 @@
 
 <!-- A3 splat explainer -->
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">Splatting Along Range and Doppler</h2>
     <p class="section-desc wide">A single-chirp renderer cannot form the slow-time Doppler axis or the velocity of a moving body. We
       therefore splat along slow time as well as range: by DFT linearity, each point lands in the range and Doppler bins its
       path implies, so a person path costs 15 range &times; 7 Doppler cell updates instead of a 256 ADC &times; 64 chirp cube per antenna
       pair, in the forward and the backward pass.</p>
     <div class="figure">
-      <video class="themed" data-light="./static/videos/splat_light.mp4?v=5"
-             data-dark="./static/videos/splat_dark.mp4?v=5"
-             autoplay muted loop playsinline></video>
+      <div class="vclip"><video width="2304" height="500" style="aspect-ratio:2304 / 500" preload="metadata" class="themed" data-light="./static/videos/splat_light.mp4?v=8"
+             data-dark="./static/videos/splat_dark.mp4?v=8"
+             autoplay muted loop playsinline></video></div>
     </div>
     <p class="caption has-text-centered">
       4DPS projects each point onto the range axis by its path length and onto the Doppler axis by how fast that path
@@ -325,7 +371,7 @@
 
 <!-- A9 fitting progression + A10 viewer -->
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <h2 class="title is-3 section-title">4DPS Fits an Explicit Scene to Real Captures</h2>
     <p class="section-desc wide">The camera gives a good initial geometry but no materials, normals or radar
       velocities. The fit plays below (pause, or drag the slider to any epoch): the rendered range&ndash;Doppler map and
@@ -333,8 +379,8 @@
       bounded velocity residual are optimized. Because every point carries physical parameters rather than learned features,
       we can inspect and edit a fitted scene directly.</p>
     <div class="figure">
-      <video id="fit-video" class="themed" data-light="./static/videos/fitting_light.mp4?v=2"
-             data-dark="./static/videos/fitting_dark.mp4?v=2" muted loop playsinline preload="auto"></video>
+      <div class="vclip"><video width="2304" height="500" style="aspect-ratio:2304 / 500" id="fit-video" class="themed" data-light="./static/videos/fitting_light.mp4?v=5"
+             data-dark="./static/videos/fitting_dark.mp4?v=5" muted loop playsinline preload="auto"></video></div>
     </div>
     <div class="slider-row">
       <button class="chip" id="fit-play" aria-label="Play or pause">pause</button>
@@ -355,7 +401,6 @@
     </div>
     <div id="viewer-wrap">
       <div id="viewer-loading">loading&hellip;</div>
-      <div id="viewer-hint">drag: orbit &middot; scroll: zoom &middot; right-drag: pan</div>
     </div>
     <div class="slider-row">
       <button class="chip" id="viewer-play" aria-label="Play or pause">pause</button>
@@ -366,31 +411,15 @@
 </section>
 
 
-<!-- A7 scene editing -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title">Results: Scene Editing enables Novel Motion Synthesis</h2>
-    <p class="section-desc wide">Data augmentation for new activities and for falls needs motions that neither
-      dataset contains. Because the fitted scene is explicit, we can keep a fitted room, its materials, noise floor
-      and the subject's fitted person material, and drive the body with a new motion: jumping jacks, squats and
-      kicks from CMU motion capture, and falls from CMU and from MDM text-to-motion. These renders have no real
-      recording, so we show them as a capability, not as a scored result.</p>
-    <div class="figure">
-      <video class="themed" data-light="./static/videos/editing_light.mp4?v=1"
-             data-dark="./static/videos/editing_dark.mp4?v=1"
-             autoplay muted loop playsinline></video>
-    </div>
-  </div>
-</section>
-
-
-<!-- A5 fidelity player -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title">Results: Rendering Fidelity</h2>
-    <p class="section-desc wide">Forward-only simulators such as RF-Genesis render a motion but cannot fit the
-      recording it came from, so their renders miss the room and most of the limbs' micro-motion. 4DPS fits both.
-      Pick a sequence to compare the real recording, the 4DPS fit and RF-Genesis on the same motion, through the
+<!-- Results 1: v3 Sec. 4.1 -->
+<section class="section" id="fidelity">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: Reconstruction Fidelity on Real Recordings</h2>
+    <p class="section-desc wide">4DPS reproduces the real capture on every DSP representation. The fitted render reaches
+      <span data-m="rCorrRA">0.940</span> range&ndash;azimuth and <span data-m="rCorrMD">0.988</span> micro-Doppler correlation on HuPR, and
+      <span data-m="rCorrRART">0.830</span> and <span data-m="rCorrMDRT">0.966</span> on RT-Pose. RF-Genesis, driven by the same motion, reaches only
+      <span data-m="rRfgRA">0.134</span> and <span data-m="rRfgMD">0.671</span> on HuPR, and <span data-m="rRfgRART">0.119</span> and <span data-m="rRfgMDRT">0.394</span> on RT-Pose: it renders
+      the person alone, with no room. Pick a sequence to compare the recording, the 4DPS fit and RF-Genesis through the
       same DSP.</p>
     <div class="chips" id="fid-chips">
       <div class="group"><span class="group-label">HuPR</span>
@@ -407,42 +436,41 @@
       </div>
     </div>
     <div class="figure">
-      <video id="fid-video" class="themed" data-base="./static/videos/fidelity/" data-v="2"
-             data-light="./static/videos/fidelity/hupr_seq183_light.mp4?v=2"
-             data-dark="./static/videos/fidelity/hupr_seq183_dark.mp4?v=2"
-             autoplay muted loop playsinline></video>
+      <div class="vclip"><video width="2304" height="546" style="aspect-ratio:2304 / 546" preload="metadata" id="fid-video" class="themed" data-base="./static/videos/fidelity/" data-v="6"
+             data-light="./static/videos/fidelity/hupr_seq183_light.mp4?v=6"
+             data-dark="./static/videos/fidelity/hupr_seq183_dark.mp4?v=6"
+             autoplay muted loop playsinline></video></div>
     </div>
+    <p class="caption has-text-centered">Linear magnitude, each panel normalised to its own 99.5th percentile; r: the
+      sequence's correlation with the recording.</p>
     <div class="table-wrap">
-    <table class="num-table">
+    <table class="num-table" data-best="col">
       <thead>
-        <tr><th>Median Pearson correlation</th><th colspan="3">HuPR (n=<span data-m="rNseqHuPR">235</span>)</th><th colspan="3">RT-Pose</th></tr>
-        <tr><th></th><th>RA</th><th>RD</th><th>&mu;D</th><th>RA</th><th>RD</th><th>&mu;D</th></tr>
+        <tr><th></th><th colspan="3">HuPR</th><th colspan="3">RT-Pose</th></tr>
+        <tr><th>Median correlation</th><th>RA &rho;</th><th>RD &rho;<sub>M</sub></th><th>&mu;D &rho;<sub>S</sub></th><th>RA &rho;</th><th>RD &rho;<sub>M</sub></th><th>&mu;D &rho;<sub>S</sub></th></tr>
       </thead>
       <tbody>
-        <tr><td class="base">RF-Genesis</td>
-          <td><span data-m="rRfgRA">0.134</span></td><td><span data-m="rRfgRDocc">0.518</span></td><td><span data-m="rRfgMD">0.671</span></td>
-          <td><span data-m="rRfgRART">0.119</span></td><td><span data-m="rRfgRDoccRT">0.324</span></td><td><span data-m="rRfgMDRT">0.394</span></td></tr>
-        <tr><td class="ours">4DPS</td>
-          <td><strong><span data-m="rCorrRA">0.940</span></strong></td><td><strong><span data-m="rCorrRDocc">0.829</span></strong></td><td><strong><span data-m="rCorrMD">0.988</span></strong></td>
-          <td><strong><span data-m="rCorrRART">0.830</span></strong></td><td><strong><span data-m="rCorrRDoccRT">0.695</span></strong></td><td><strong><span data-m="rCorrMDRT">0.966</span></strong></td></tr>
+        <tr><td class="base">RF-Genesis</td><td><span data-m="rRfgRA">0.134</span></td><td><span data-m="rRfgRDocc">0.518</span></td><td><span data-m="rRfgMD">0.671</span></td><td><span data-m="rRfgRART">0.119</span></td><td><span data-m="rRfgRDoccRT">0.324</span></td><td><span data-m="rRfgMDRT">0.394</span></td></tr>
+        <tr><td class="">4DPS (unfit)</td><td><span data-m="rCorrUnfit">0.878</span></td><td><span data-m="rCorrUnfitRD">0.537</span></td><td><span data-m="rCorrUnfitMD">0.754</span></td><td><span data-m="rCorrUnfitRT">0.648</span></td><td><span data-m="rCorrUnfitRDRT">0.291</span></td><td><span data-m="rCorrUnfitMDRT">0.515</span></td></tr>
+        <tr><td class="ours">4DPS</td><td><strong><span data-m="rCorrRA">0.940</span></strong></td><td><strong><span data-m="rCorrRDocc">0.829</span></strong></td><td><strong><span data-m="rCorrMD">0.988</span></strong></td><td><strong><span data-m="rCorrRART">0.830</span></strong></td><td><strong><span data-m="rCorrRDoccRT">0.695</span></strong></td><td><strong><span data-m="rCorrMDRT">0.966</span></strong></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="caption has-text-centered">RD is the occupied-cell correlation. RT-Pose rows are its one-person sequences.</p>
+    <p class="caption has-text-centered">Medians over sequences (HuPR pools both radars). &rho;<sub>M</sub>: occupied
+      range&ndash;Doppler cells; &rho;<sub>S</sub>: spectrogram. Unfit: the same chain, velocity field trained for zero epochs.</p>
   </div>
 </section>
 
 
-<!-- A6 pose from renders -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title">Results: Model Training on Rendered Data</h2>
-    <p class="section-desc wide">We train each dataset's own pose model on renders alone and test it on real
-      recordings. On RT-Pose, the 4DPS-trained model reaches <span data-m="rMPJPETSTRMean">21.9</span>&nbsp;cm MPJPE
-      against <span data-m="rMPJPERealMean">16.7</span>&nbsp;cm for real training, and a model trained on RF-Genesis
-      renders of the same motion transfers almost nothing (<span data-m="rRfgMPJPETSTRMean">127.6</span>&nbsp;cm),
-      because an RF-Genesis render holds the person alone and so the model never learns to separate a moving body
-      from the room around it.</p>
+<!-- Results 2: v3 Sec. 4.2 -->
+<section class="section" id="downstream">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: Reconstruction Fidelity through Downstream Training</h2>
+    <p class="section-desc wide">A pose model trained on 4DPS renders alone keeps most of its real-trained accuracy. On
+      RT-Pose it reaches <span data-m="rMPJPETSTRMean">21.9</span>&nbsp;cm MPJPE on real recordings, against
+      <span data-m="rMPJPERealMean">16.7</span>&nbsp;cm for real training. A model trained on RF-Genesis renders of the same motion
+      transfers almost nothing (<span data-m="rRfgMPJPETSTRMean">127.6</span>&nbsp;cm): an RF-Genesis render holds the person alone, so the
+      model never learns to separate a moving body from the room around it.</p>
     <div class="chips" id="pose-chips">
       <div class="group"><span class="group-label">RT-Pose</span>
         <button class="chip" data-seq="rtpose_seq159">159</button>
@@ -451,57 +479,181 @@
       </div>
     </div>
     <div class="figure">
-      <video id="pose-video" class="themed" data-base="./static/videos/pose/"
-             data-light="./static/videos/pose/rtpose_seq159_light.mp4?v=1"
-             data-dark="./static/videos/pose/rtpose_seq159_dark.mp4?v=1"
-             autoplay muted loop playsinline></video>
+      <div class="vclip"><video width="2304" height="546" style="aspect-ratio:2304 / 546" preload="metadata" id="pose-video" class="themed" data-base="./static/videos/pose/" data-v="5"
+             data-light="./static/videos/pose/rtpose_seq159_light.mp4?v=5"
+             data-dark="./static/videos/pose/rtpose_seq159_dark.mp4?v=5"
+             autoplay muted loop playsinline></video></div>
     </div>
-    <p class="caption has-text-centered">
-      Held-out real RT-Pose radar in; 3D skeletons predicted by the model trained on
-      <span class="real">real</span> data, on <span class="ours">4DPS</span> renders and on
-      <span class="base">RF-Genesis</span> renders, each pelvis-aligned against the ground truth (dashed), with per-frame error below.
-    </p>
+    <p class="caption has-text-centered">Held-out real RT-Pose radar in; skeletons from models trained on real data, on 4DPS
+      renders and on RF-Genesis renders, pelvis-aligned against the ground truth (dashed). Seed 0 drawn; MPJPE: mean over 4 seeds.</p>
+    <div class="table-wrap">
+    <table class="num-table" data-best="col" data-dirs="min,min,min,max,max,max">
+      <thead>
+        <tr><th></th><th colspan="3">RT-Pose (cm, lower is better)</th><th colspan="3">HuPR (AP, higher is better)</th></tr>
+        <tr><th>Trained on</th><th>MPJPE</th><th>MRPE</th><th>Abs-MPJPE</th><th>AP</th><th>AP<sub>50</sub></th><th>AP<sub>75</sub></th></tr>
+      </thead>
+      <tbody data-best="none">
+        <tr><td class="real">Real</td><td><span data-m="rMPJPEReal" data-part="mean">16.67</span></td><td><span data-m="rTstrRTMRPERR" data-part="mean">13.14</span></td><td><span data-m="rTstrRTAbsMPJPERR" data-part="mean">19.07</span></td><td><span data-m="rApReal" data-part="mean">65.6</span></td><td><span data-m="rTstrHuAPfiftyRR" data-part="mean">96.9</span></td><td><span data-m="rTstrHuAPsevfiveRR" data-part="mean">78.0</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr><td class="base">RF-Genesis renders</td><td><span data-m="rTstrRfgRTMPJPESR" data-part="mean">127.59</span></td><td><span data-m="rTstrRfgRTMRPESR" data-part="mean">106.48</span></td><td><span data-m="rTstrRfgRTAbsMPJPESR" data-part="mean">148.88</span></td><td><span data-m="rTstrRfgHuAPSR" data-part="mean">1.8</span></td><td><span data-m="rTstrRfgHuAPfiftySR" data-part="mean">8.5</span></td><td><span data-m="rTstrRfgHuAPsevfiveSR" data-part="mean">0.0</span></td></tr>
+        <tr><td class="ours">4DPS renders</td><td><strong><span data-m="rMPJPETSTR" data-part="mean">21.86</span></strong></td><td><strong><span data-m="rTstrRTMRPESR" data-part="mean">17.06</span></strong></td><td><strong><span data-m="rTstrRTAbsMPJPESR" data-part="mean">25.45</span></strong></td><td><strong><span data-m="rApTSTR" data-part="mean">38.4</span></strong></td><td><strong><span data-m="rTstrHuAPfiftySR" data-part="mean">80.6</span></strong></td><td><strong><span data-m="rTstrHuAPsevfiveSR" data-part="mean">30.1</span></strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="caption has-text-centered">Every row is tested on real recordings; means over four seeds. RT-Pose:
+      HRRadarPose; HuPR: MSCSA-PRGCN.</p>
     <div class="figure" style="margin-top:1.5rem">
-      <img class="themed" data-light="./static/images/downstream_light.png?v=1"
+      <img width="2200" height="726" loading="lazy" class="themed" data-light="./static/images/downstream_light.png?v=1"
            data-dark="./static/images/downstream_dark.png?v=1" src="./static/images/downstream_light.png?v=1"
            alt="Downstream accuracy per training source and per-keypoint retention.">
     </div>
     <p class="caption has-text-centered">
-      Left: accuracy on real recordings per training source. Right: per keypoint, the drop concentrates in the
-      arms, the body's smallest and fastest-moving parts.
+      Left: accuracy on real recordings per training source. Right: retention of real-trained accuracy per keypoint
+      group; the drop concentrates in the arms, the body's smallest and fastest-moving parts.
     </p>
   </div>
 </section>
 
 
-<!-- A8 runtime + A4 any product -->
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 section-title">CUDA Kernels for Dataset-Scale Inverse Rendering of any Radar Product</h2>
-    <p class="section-desc wide">Earlier differentiable radar renderers fit one static scene: mmIR fits 192 chirps and 3DPS fits 1,536. Our
-      two datasets hold <span data-m="rChirpsTotal">584 million</span>, so 400 epochs render
-      <span data-m="rChirpRenders">234 billion</span> chirps forward and as many backward. Because our CUDA kernels take a median
-      <span data-m="rRtStepMsHu">19.4</span>&nbsp;ms per step, a sequence fits in <span data-m="rMinHuPR">5.7</span> minutes on HuPR
-      and <span data-m="rMinRT">12.9</span> on RT-Pose on one H100, and both corpora in <span data-m="rRtFitGPUhHu">22.3</span> and
-      <span data-m="rRtFitGPUhRT">21.6</span> GPU-hours (left). Because 4DPS renders the raw complex return, the radar's own DSP gives any representation a model needs: raw ADC,
-      complex range profiles, range&ndash;azimuth, range&ndash;Doppler, range&ndash;azimuth&ndash;elevation and micro-Doppler (right).</p>
-    <div class="ov-grid">
-      <div class="ov-card">
-        <video class="themed" data-light="./static/videos/speed_light.mp4?v=1"
-               data-dark="./static/videos/speed_dark.mp4?v=1" autoplay muted loop playsinline></video>
-        <div class="ov-label">Dataset-scale inverse rendering against Sionna-RT, mmIR and 3DPS</div>
-      </div>
-      <div class="ov-card">
-        <video class="themed" data-light="./static/videos/products_light.mp4?v=2"
-               data-dark="./static/videos/products_dark.mp4?v=2" autoplay muted loop playsinline></video>
-        <div class="ov-label">One render, every radar product (RT-Pose sequence 142)</div>
-      </div>
+<!-- Results 3: v3 Sec. 4.3 -->
+<section class="section" id="novel">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: Novel Motion Synthesis</h2>
+    <p class="section-desc wide">4DPS renders a novel motion by editing a fitted recording. In a recording session the
+      person and the scene stay the same and only the motion changes. We fit one or two recordings per session, edit the
+      fitted person to carry the motion of each other recording in the session, and render it; the radar data of these
+      target recordings are used only for scoring. Against them, the novel motion renders far exceed RF-Genesis on
+      range&ndash;azimuth, and also exceed it on micro-Doppler, narrowly on HuPR.</p>
+    <div class="figure">
+      <img width="2200" height="867" loading="lazy" class="themed" data-light="./static/images/novel_light.png?v=1"
+           data-dark="./static/images/novel_dark.png?v=1" src="./static/images/novel_light.png?v=1"
+           alt="Novel motion renders of RT-Pose 158, RT-Pose 184 and HuPR 223 beside the real recording and RF-Genesis: micro-Doppler, range-Doppler and range-azimuth panels.">
+    </div>
+    <p class="caption has-text-centered">Novel motion renders beside the target recording and RF-Genesis; the number is the
+      render's sequence-level correlation with the recording.</p>
+    <div class="table-wrap">
+    <table class="num-table" data-best="pairs" data-groups="2,3;4,5">
+      <thead>
+        <tr><th></th><th></th><th colspan="2">Micro-Doppler &rho;<sub>S</sub></th><th colspan="2">Range&ndash;azimuth &rho;</th></tr>
+        <tr><th></th><th>recorded + rendered</th><th>4DPS novel motion</th><th>RF-Genesis</th><th>4DPS novel motion</th><th>RF-Genesis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="">RT-Pose</td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|0|1">9 + 35</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|0|2">0.552</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|0|3">0.407</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|0|4">0.688</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|0|5">0.130</span></td></tr>
+        <tr><td class="">RT-Pose</td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|1|1">17 + 27</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|1|2">0.636</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|1|3">0.403</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|1|4">0.714</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|1|5">0.140</span></td></tr>
+        <tr><td class="">HuPR</td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|2|1">11 + 182</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|2|2">0.715</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|2|3">0.674</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|2|4">0.859</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|2|5">0.132</span></td></tr>
+        <tr><td class="">HuPR</td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|3|1">22 + 171</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|3|2">0.760</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|3|3">0.674</span></td><td><strong><span data-tab="sec/4_experiments.tex|tab:swapscore|3|4">0.876</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:swapscore|3|5">0.132</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="caption has-text-centered">Medians over the rendered sequences. recorded + rendered: recordings fitted and
+      novel motions rendered. RF-Genesis is driven by the same motion.</p>
+  </div>
+</section>
+
+
+<!-- Results 4: v3 Sec. 4.4 -->
+<section class="section" id="training">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: Training Pose Models on Synthesized Motions</h2>
+    <p class="section-desc wide">Novel motion renders replace most of the recordings a pose model needs. With one real
+      recording per session plus the renders, RT-Pose error falls from <span data-m="rKsRTRone">30.3</span> to <span data-m="rKsRTSone">20.9</span>&nbsp;cm,
+      <span data-m="rKsRTGapOne">4.6</span>&nbsp;cm from recording every sequence (<span data-m="rKsRTAll">16.3</span>&nbsp;cm), and HuPR AP rises from
+      <span data-m="rKsHuRone">36.3</span> to <span data-m="rKsHuSone">43.7</span>. One real recording per session plus the renders beats two real recordings
+      per session without them, on both datasets.</p>
+    <div class="table-wrap">
+    <table class="num-table" data-best="col" data-dirs=",min,,max">
+      <thead>
+        <tr><th></th><th colspan="2">RT-Pose</th><th colspan="2">HuPR</th></tr>
+        <tr><th>Training data</th><th>recorded + rendered</th><th>MPJPE (cm, lower is better)</th><th>recorded + rendered</th><th>AP (higher is better)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="">1 recording per session</td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|0|1">9 + 0</span></td><td><span data-m="rKsRTRone">30.3</span></td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|0|3">11 + 0</span></td><td><span data-m="rKsHuRone">36.3</span></td></tr>
+        <tr><td class="ours">+ 4DPS novel motion renders</td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|1|1">9 + 35</span></td><td><strong><span data-m="rKsRTSone">20.9</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|1|3">11 + 182</span></td><td><strong><span data-m="rKsHuSone">43.7</span></strong></td></tr>
+      </tbody>
+      <tbody>
+        <tr><td class="">2 recordings per session</td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|2|1">17 + 0</span></td><td><span data-m="rKsRTRtwo">22.2</span></td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|2|3">22 + 0</span></td><td><span data-m="rKsHuRtwo">39.3</span></td></tr>
+        <tr><td class="ours">+ 4DPS novel motion renders</td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|3|1">17 + 27</span></td><td><strong><span data-m="rKsRTStwo">19.6</span></strong></td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|3|3">22 + 171</span></td><td><strong><span data-m="rKsHuStwo">45.2</span></strong></td></tr>
+      </tbody>
+      <tbody data-best="none">
+        <tr><td class="real">Every sequence recorded</td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|4|1">44 + 0</span></td><td><span data-m="rKsRTAll">16.3</span></td><td><span data-tab="sec/4_experiments.tex|tab:ksweep|4|3">193 + 0</span></td><td><span data-m="rKsHuAll">65.0</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="caption has-text-centered">Pose models trained on one or two real recordings per session, with or without
+      4DPS renders of the session's other motions, tested on real recordings. Bold: the better of each pair.</p>
+  </div>
+</section>
+
+
+<!-- Acknowledgements: equal to arXiv v3 main.tex \section*{Acknowledgments} (checked by tools/paper_macros.py) -->
+<section class="section" id="acknowledgements">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Acknowledgements</h2>
+    <p class="section-desc wide">This research is supported by the NVIDIA Academic Grant Program using NVIDIA H100 GPUs on
+      NVIDIA Brev and the NVIDIA CUDA Toolkit. We thank NVIDIA Corporation for this support.</p>
+  </div>
+</section>
+
+
+<!-- BibTeX: arXiv's own export of 2611.08342 (https://arxiv.org/bibtex/2611.08342), verbatim (fetched 23 Dec 2026, after the replacement posted) -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">BibTeX</h2>
+    <div class="bib-wrap">
+      <button id="bib-copy" class="chip" type="button" aria-label="Copy BibTeX">Copy</button>
+      <pre id="bibtex"><code>@misc{armouti20264dpointsplattingmmwave,
+      title={4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis}, 
+      author={Adnan Armouti and Guanyue Qian and Rajalakshmi Nandakumar},
+      year={2026},
+      eprint={2611.08342},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.08342}, 
+}</code></pre>
     </div>
   </div>
 </section>
 
 
-
+<!-- Related work: the author's personal-page tiles, as on the Shape from Radar page (tools/related_html.py) -->
+<section class="section" id="related">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Related Work</h2>
+    <div class="rel-list">
+    <article class="rel-entry">
+      <span class="rel-venue">Preprint 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/sfr/sfr_a_capture_light.mp4" data-dark="./static/related/sfr/sfr_a_capture_dark.mp4" data-light-poster="./static/related/sfr/sfr_a_capture_light_poster.jpg" data-dark-poster="./static/related/sfr/sfr_a_capture_dark_poster.jpg" src="./static/related/sfr/sfr_a_capture_light.mp4" poster="./static/related/sfr/sfr_a_capture_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/sfr/sfr_b_geometry_light.mp4" data-dark="./static/related/sfr/sfr_b_geometry_dark.mp4" data-light-poster="./static/related/sfr/sfr_b_geometry_light_poster.jpg" data-dark-poster="./static/related/sfr/sfr_b_geometry_dark_poster.jpg" src="./static/related/sfr/sfr_b_geometry_light.mp4" poster="./static/related/sfr/sfr_b_geometry_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://shape-from-radar.github.io/" target="_blank" rel="noopener">Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first splatting renderer for raw rotating radar: our method recovers 3D geometry and synthesizes novel views.</p>
+        <nav class="rel-links"><a href="https://shape-from-radar.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a></nav>
+      </div>
+    </article>
+    <article class="rel-entry">
+      <span class="rel-venue">NeurIPS 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/3dps/3dps_a_splat_light.mp4" data-dark="./static/related/3dps/3dps_a_splat_dark.mp4" data-light-poster="./static/related/3dps/3dps_a_splat_light_poster.jpg" data-dark-poster="./static/related/3dps/3dps_a_splat_dark_poster.jpg" src="./static/related/3dps/3dps_a_splat_light.mp4" poster="./static/related/3dps/3dps_a_splat_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/3dps/3dps_b_ramap_light.mp4" data-dark="./static/related/3dps/3dps_b_ramap_dark.mp4" data-light-poster="./static/related/3dps/3dps_b_ramap_light_poster.jpg" data-dark-poster="./static/related/3dps/3dps_b_ramap_dark_poster.jpg" src="./static/related/3dps/3dps_b_ramap_light.mp4" poster="./static/related/3dps/3dps_b_ramap_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://3d-point-splatting.github.io/" target="_blank" rel="noopener">3D Point Splatting for mmWave Radar Novel View Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first differentiable point splatting renderer for radar novel view synthesis: oriented, material-aware 3D points splat into range bins via a PSF, yielding complex ADC, range profiles and RA maps from one model.</p>
+        <nav class="rel-links"><a href="https://3d-point-splatting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://arxiv.org/abs/2609.11894" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/3D-Point-Splatting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://recorder-v3.slideslive.com/?share=115217&amp;s=0eaef98b-ef36-45d9-9c6e-190b46abb0e4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1CDRvIcdgemgewgn5o9qEdWCveWDxPmW3/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
+      </div>
+    </article>
+    <article class="rel-entry">
+      <span class="rel-venue">ECCV 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/mmir/mmir_a_raytrace.mp4" data-dark="./static/related/mmir/mmir_a_raytrace_dark.mp4" data-light-poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" data-dark-poster="./static/related/mmir/mmir_a_raytrace_dark_poster.jpg" src="./static/related/mmir/mmir_a_raytrace.mp4" poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/mmir/mmir_b_dense.mp4" data-dark="./static/related/mmir/mmir_b_dense_dark.mp4" data-light-poster="./static/related/mmir/mmir_b_dense_poster.jpg" data-dark-poster="./static/related/mmir/mmir_b_dense_dark_poster.jpg" src="./static/related/mmir/mmir_b_dense.mp4" poster="./static/related/mmir/mmir_b_dense_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener">mmIR: Frequency-Space Inverse Rendering for 3D Millimeter-Wave Radar ADC Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first FMCW radar inverse renderer that fits a differentiable, physics-based ray tracing forward model to real captures, then re-renders from dense virtual apertures to synthesise high-resolution 3D radar data.</p>
+        <nav class="rel-links"><a href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://doi.org/10.1007/978-3-032-37359-5_9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/mmWave-Inverse-Rendering" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://www.youtube.com/watch?v=UjcEwDx3bns" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1E5c7vM5N7udhou3jiCmoKmwWtcAGs6Rg/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
 
 </div>
 
@@ -522,9 +674,8 @@
           <p style="font-size: 0.8rem; color: var(--muted);">
             Radar data: <a href="https://github.com/robert80203/HuPR-A-Benchmark-for-Human-Pose-Estimation-Using-Millimeter-Wave-Radar">HuPR</a>
             (Lee et al., WACV 2023) and <a href="https://huggingface.co/datasets/uwipl/RT-Pose">RT-Pose</a>
-            (Ho et al., ECCV 2024, CC BY-NC-SA 4.0). Novel motions from
-            <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a> and MDM. Camera frames are not shown; people appear as
-            their fitted body model.
+            (Ho et al., ECCV 2024, CC BY-NC-SA 4.0). Camera frames are not shown; people appear as their fitted body
+            model.
           </p>
           <p style="font-size: 0.8rem; color: var(--muted);">
             Page template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
@@ -535,8 +686,10 @@
   </div>
 </footer>
 
-<script src="./static/js/page.js"></script>
-<script type="module" src="./static/js/viewer.js"></script>
+<script src="./static/js/page.js?v=2"></script>
+<script type="module" src="./static/js/viewer.js?v=2"></script>
+<script src="./static/js/viewer_hint.js?v=2"></script>
+<script src="./static/js/related.js?v=2"></script>
 
 </body>
 </html>
